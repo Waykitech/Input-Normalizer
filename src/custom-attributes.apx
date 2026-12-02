@@ -1,0 +1,215 @@
+customAttribute preset (
+    apexlangName: preset
+    attribute: 1
+    name: Preset
+    type: selectList
+    validation {
+        required: true
+    }
+    appearance {
+        sequence: 10
+    }
+    default {
+        value: safe
+    }
+    help {
+        helpText:
+            ```
+            Safe: replaces non-breaking spaces with normal spaces, removes zero-width characters and soft hyphens, applies Unicode NFC normalization and trims leading and trailing whitespace. Office / Excel Paste: Safe plus typographic quotes, dashes and ellipsis converted to plain ASCII and runs of spaces or tabs collapsed into one space; line breaks are kept. Identifier: Safe plus line breaks removed, accents removed, uppercase, every run of characters other than A-Z, 0-9 and underscore replaced with one underscore, and leading or trailing underscores removed (for example "Café Olé 2" becomes "CAFE_OLE_2"). Custom: choose the rules with the attributes below.
+            ```
+    }
+
+    entry safe (
+        sequence: 10
+        display: Safe
+        return: safe
+    )
+
+    entry office (
+        sequence: 20
+        display: Office / Excel Paste
+        return: office
+    )
+
+    entry identifier (
+        sequence: 30
+        display: Identifier
+        return: identifier
+    )
+
+    entry custom (
+        sequence: 40
+        display: Custom
+        return: custom
+    )
+
+)
+
+customAttribute clean-invisible (
+    apexlangName: cleanInvisibleCharacters
+    attribute: 2
+    name: Clean Invisible Characters
+    type: yesNo
+    appearance {
+        sequence: 20
+    }
+    default {
+        value: true
+    }
+    dependingOn {
+        attribute: @preset/component
+        conditionType: =
+        value: custom
+    }
+    help {
+        helpText: Replace non-breaking spaces with normal spaces, remove zero-width characters and soft hyphens, and apply Unicode NFC normalization.
+    }
+)
+
+customAttribute trim (
+    apexlangName: trim
+    attribute: 3
+    name: Trim
+    type: yesNo
+    appearance {
+        sequence: 30
+    }
+    default {
+        value: true
+    }
+    dependingOn {
+        attribute: @preset/component
+        conditionType: =
+        value: custom
+    }
+    help {
+        helpText: Remove leading and trailing whitespace, including line breaks.
+    }
+)
+
+customAttribute collapse-spaces (
+    apexlangName: collapseSpaces
+    attribute: 4
+    name: Collapse Spaces
+    type: yesNo
+    appearance {
+        sequence: 40
+    }
+    default {
+        value: true
+    }
+    dependingOn {
+        attribute: @preset/component
+        conditionType: =
+        value: custom
+    }
+    help {
+        helpText: Replace every run of spaces and tabs with one space. Line breaks are not affected.
+    }
+)
+
+customAttribute single-line (
+    apexlangName: removeLineBreaks
+    attribute: 5
+    name: Remove Line Breaks
+    type: yesNo
+    appearance {
+        sequence: 50
+    }
+    default {
+        value: false
+    }
+    dependingOn {
+        attribute: @preset/component
+        conditionType: =
+        value: custom
+    }
+    help {
+        helpText: Replace every line break, together with the spaces around it, with one space. Useful for text items that receive multi-line pastes.
+    }
+)
+
+customAttribute typographic (
+    apexlangName: plainQuotesAndDashes
+    attribute: 6
+    name: Plain Quotes and Dashes
+    type: yesNo
+    appearance {
+        sequence: 60
+    }
+    default {
+        value: true
+    }
+    dependingOn {
+        attribute: @preset/component
+        conditionType: =
+        value: custom
+    }
+    help {
+        helpText: Convert typographic single and double quotes, primes, hyphens, en and em dashes, the minus sign and the ellipsis character to their plain ASCII equivalents.
+    }
+)
+
+customAttribute remove-accents (
+    apexlangName: removeAccents
+    attribute: 7
+    name: Remove Accents
+    type: yesNo
+    appearance {
+        sequence: 70
+    }
+    default {
+        value: false
+    }
+    dependingOn {
+        attribute: @preset/component
+        conditionType: =
+        value: custom
+    }
+    help {
+        helpText: Remove diacritical marks (for example "á" becomes "a" and "ñ" becomes "n").
+    }
+)
+
+customAttribute letter-case (
+    apexlangName: letterCase
+    attribute: 8
+    name: Letter Case
+    type: selectList
+    validation {
+        required: true
+    }
+    appearance {
+        sequence: 80
+    }
+    default {
+        value: none
+    }
+    dependingOn {
+        attribute: @preset/component
+        conditionType: =
+        value: custom
+    }
+    help {
+        helpText: Convert the value to uppercase or lowercase.
+    }
+
+    entry none (
+        sequence: 10
+        display: Keep
+        return: none
+    )
+
+    entry upper (
+        sequence: 20
+        display: Uppercase
+        return: upper
+    )
+
+    entry lower (
+        sequence: 30
+        display: Lowercase
+        return: lower
+    )
+
+)

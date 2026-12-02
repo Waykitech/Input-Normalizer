@@ -1,0 +1,55 @@
+plugin apexInputNormalizer (
+    name: Input Normalizer
+    staticId: APEX_INPUT_NORMALIZER
+    type: dynamicAction
+    component {
+        standardAttributes: [
+            forItem
+            affectedElementRequired
+        ]
+    }
+    source {
+        plsqlCode:
+            ```plsql
+            PROCEDURE render (
+                p_dynamic_action IN apex_plugin.t_dynamic_action,
+                p_plugin         IN apex_plugin.t_plugin,
+                p_param          IN apex_plugin.t_dynamic_action_render_param,
+                p_result         IN OUT NOCOPY apex_plugin.t_dynamic_action_render_result
+            )
+            IS
+            BEGIN
+                p_result.function_name := 'apexInputNormalizer.init';
+                p_result.function_param.open_object;
+                p_result.function_param.put('preset', p_dynamic_action.attributes.get_varchar2('preset', 'safe'));
+                p_result.function_param.put('cleanInvisible', p_dynamic_action.attributes.get_boolean('clean-invisible'));
+                p_result.function_param.put('trim', p_dynamic_action.attributes.get_boolean('trim'));
+                p_result.function_param.put('collapseSpaces', p_dynamic_action.attributes.get_boolean('collapse-spaces'));
+                p_result.function_param.put('singleLine', p_dynamic_action.attributes.get_boolean('single-line'));
+                p_result.function_param.put('typographic', p_dynamic_action.attributes.get_boolean('typographic'));
+                p_result.function_param.put('removeAccents', p_dynamic_action.attributes.get_boolean('remove-accents'));
+                p_result.function_param.put('letterCase', p_dynamic_action.attributes.get_varchar2('letter-case', 'none'));
+                p_result.function_param.close_object;
+            END render;
+            ```
+    }
+    callbacks {
+        renderProcedureName: render
+    }
+    advanced {
+        category: miscellaneous
+    }
+    javaScript {
+        fileUrls: #PLUGIN_FILES#apex_input_normalizer.js
+    }
+    information {
+        version: 1.1.0
+        aboutUrl: https://github.com/Waykitech/Input-Normalizer
+        helpText:
+            ```
+            Cleans the value of the affected items in the browser: invisible characters, stray whitespace, typographic quotes and dashes pasted from Office or Excel, accents and letter case, depending on the preset. Add it as an action of a Change or Lose Focus Dynamic Action on the items to clean, with Affected Elements set to the same items. The item is only updated when the value actually changes, and then the custom event "input-normalizer-change" fires on the item with this.data = {preset, before, after}. This is input cleanup only: always validate the value on the server as well.
+
+            Created and maintained by Waykitech. Released under the MIT License. Source code, documentation and issues: https://github.com/Waykitech/Input-Normalizer. Contact: info@waykitech.com.
+            ```
+    }
+)
